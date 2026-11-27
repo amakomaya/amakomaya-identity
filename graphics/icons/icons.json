@@ -1,0 +1,375 @@
+{
+  "grid": 24,
+  "stroke": 1.75,
+  "icons": [
+    {
+      "name": "mother-child",
+      "label": "Mother and child",
+      "category": "care",
+      "keywords": [
+        "mother",
+        "child",
+        "family",
+        "embrace",
+        "brand"
+      ]
+    },
+    {
+      "name": "pregnancy",
+      "label": "Pregnancy",
+      "category": "care",
+      "keywords": [
+        "pregnant",
+        "antenatal",
+        "mother",
+        "expecting"
+      ]
+    },
+    {
+      "name": "newborn",
+      "label": "Newborn",
+      "category": "care",
+      "keywords": [
+        "baby",
+        "infant",
+        "newborn",
+        "swaddle",
+        "postnatal"
+      ]
+    },
+    {
+      "name": "health-worker",
+      "label": "Health worker",
+      "category": "people",
+      "keywords": [
+        "fchv",
+        "nurse",
+        "midwife",
+        "community",
+        "health",
+        "worker",
+        "volunteer"
+      ]
+    },
+    {
+      "name": "community",
+      "label": "Community",
+      "category": "people",
+      "keywords": [
+        "group",
+        "people",
+        "mothers",
+        "group",
+        "community"
+      ]
+    },
+    {
+      "name": "health-post",
+      "label": "Health post",
+      "category": "places",
+      "keywords": [
+        "health",
+        "facility",
+        "clinic",
+        "hospital",
+        "health",
+        "post"
+      ]
+    },
+    {
+      "name": "location",
+      "label": "Facility location",
+      "category": "places",
+      "keywords": [
+        "map",
+        "pin",
+        "location",
+        "nearest",
+        "facility",
+        "gps"
+      ]
+    },
+    {
+      "name": "checkup",
+      "label": "Check-up",
+      "category": "care",
+      "keywords": [
+        "antenatal",
+        "anc",
+        "visit",
+        "checkup",
+        "clipboard"
+      ]
+    },
+    {
+      "name": "appointment",
+      "label": "Next visit",
+      "category": "care",
+      "keywords": [
+        "calendar",
+        "appointment",
+        "schedule",
+        "date",
+        "visit"
+      ]
+    },
+    {
+      "name": "reminder",
+      "label": "Reminder",
+      "category": "communication",
+      "keywords": [
+        "bell",
+        "notification",
+        "alert",
+        "reminder"
+      ]
+    },
+    {
+      "name": "counselling",
+      "label": "Counselling",
+      "category": "communication",
+      "keywords": [
+        "chat",
+        "midwife",
+        "counselling",
+        "advice",
+        "message",
+        "talk"
+      ]
+    },
+    {
+      "name": "sms",
+      "label": "SMS message",
+      "category": "communication",
+      "keywords": [
+        "sms",
+        "text",
+        "message",
+        "reminder",
+        "chat"
+      ]
+    },
+    {
+      "name": "hotline",
+      "label": "Hotline",
+      "category": "communication",
+      "keywords": [
+        "phone",
+        "call",
+        "helpline",
+        "hotline",
+        "toll",
+        "free"
+      ]
+    },
+    {
+      "name": "mobile-app",
+      "label": "Mobile app",
+      "category": "digital",
+      "keywords": [
+        "app",
+        "smartphone",
+        "mobile",
+        "amakomaya",
+        "app"
+      ]
+    },
+    {
+      "name": "video-learning",
+      "label": "Video learning",
+      "category": "digital",
+      "keywords": [
+        "video",
+        "learn",
+        "education",
+        "play",
+        "watch"
+      ]
+    },
+    {
+      "name": "ambulance",
+      "label": "Ambulance",
+      "category": "places",
+      "keywords": [
+        "ambulance",
+        "transport",
+        "emergency",
+        "referral"
+      ]
+    },
+    {
+      "name": "danger-sign",
+      "label": "Danger sign",
+      "category": "alerts",
+      "keywords": [
+        "warning",
+        "danger",
+        "sign",
+        "emergency",
+        "risk",
+        "alert"
+      ]
+    },
+    {
+      "name": "heatwave",
+      "label": "Heatwave",
+      "category": "climate",
+      "keywords": [
+        "heat",
+        "sun",
+        "temperature",
+        "climate",
+        "heatwave"
+      ]
+    },
+    {
+      "name": "flood",
+      "label": "Flood and monsoon",
+      "category": "climate",
+      "keywords": [
+        "flood",
+        "rain",
+        "monsoon",
+        "water",
+        "climate"
+      ]
+    },
+    {
+      "name": "safe-water",
+      "label": "Safe water",
+      "category": "climate",
+      "keywords": [
+        "water",
+        "drop",
+        "clean",
+        "safe",
+        "drinking",
+        "hygiene"
+      ]
+    },
+    {
+      "name": "nutrition",
+      "label": "Nutrition",
+      "category": "care",
+      "keywords": [
+        "food",
+        "nutrition",
+        "diet",
+        "iron",
+        "meal",
+        "bowl"
+      ]
+    },
+    {
+      "name": "growth",
+      "label": "Child growth",
+      "category": "data",
+      "keywords": [
+        "growth",
+        "chart",
+        "height",
+        "weight",
+        "development"
+      ]
+    },
+    {
+      "name": "dashboard",
+      "label": "Dashboard",
+      "category": "data",
+      "keywords": [
+        "data",
+        "dashboard",
+        "analytics",
+        "chart",
+        "dhis2",
+        "report"
+      ]
+    },
+    {
+      "name": "health-record",
+      "label": "Health record",
+      "category": "data",
+      "keywords": [
+        "record",
+        "file",
+        "erecord",
+        "document",
+        "history"
+      ]
+    },
+    {
+      "name": "privacy",
+      "label": "Privacy and consent",
+      "category": "digital",
+      "keywords": [
+        "privacy",
+        "security",
+        "consent",
+        "shield",
+        "protect",
+        "data"
+      ]
+    },
+    {
+      "name": "interoperability",
+      "label": "Interoperability",
+      "category": "digital",
+      "keywords": [
+        "fhir",
+        "connect",
+        "integration",
+        "api",
+        "link",
+        "systems"
+      ]
+    },
+    {
+      "name": "lab-test",
+      "label": "Lab test",
+      "category": "care",
+      "keywords": [
+        "lab",
+        "test",
+        "blood",
+        "test",
+        "laboratory",
+        "screening"
+      ]
+    },
+    {
+      "name": "cycle",
+      "label": "Period and cycle",
+      "category": "care",
+      "keywords": [
+        "period",
+        "menstrual",
+        "cycle",
+        "tracker",
+        "calendar"
+      ]
+    },
+    {
+      "name": "partnership",
+      "label": "Partnership",
+      "category": "people",
+      "keywords": [
+        "partners",
+        "collaboration",
+        "partnership",
+        "together"
+      ]
+    },
+    {
+      "name": "globe",
+      "label": "Reach",
+      "category": "places",
+      "keywords": [
+        "global",
+        "reach",
+        "countries",
+        "world",
+        "international"
+      ]
+    }
+  ]
+}

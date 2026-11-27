@@ -1,0 +1,137 @@
+{
+  "$description": "Application UI tokens built on the brand tokens. For products, dashboards and mobile apps.",
+  "meta": {
+    "version": "1.0.0",
+    "dependsOn": "tokens/tokens.json"
+  },
+  "light": {
+    "surface": {
+      "canvas": "#FFFFFF",
+      "subtle": "#F6F4F0",
+      "raised": "#FFFFFF",
+      "sunken": "#EDEAE5",
+      "inverse": "#002B5C"
+    },
+    "text": {
+      "primary": "#1A1F33",
+      "secondary": "#5C5A57",
+      "disabled": "#9B978F",
+      "inverse": "#FFFFFF",
+      "link": "#002B5C"
+    },
+    "border": {
+      "default": "#DCD8D1",
+      "strong": "#C1BCB4",
+      "focus": "#3474AF"
+    },
+    "action": {
+      "primary": "#002B5C",
+      "primaryHover": "#214471",
+      "primaryText": "#FFFFFF",
+      "secondary": "#F2F7FE",
+      "secondaryText": "#002B5C",
+      "accent": "#B02A5D",
+      "accentHover": "#9D1F51",
+      "accentText": "#FFFFFF"
+    },
+    "status": {
+      "success": {
+        "fg": "#066B3F",
+        "bg": "#F1F9F4",
+        "border": "#C0E6CD",
+        "solid": "#1E7F4F"
+      },
+      "warning": {
+        "fg": "#874502",
+        "bg": "#FFF5EE",
+        "border": "#FCD1B4",
+        "solid": "#B45F06"
+      },
+      "error": {
+        "fg": "#A31F18",
+        "bg": "#FFF4F2",
+        "border": "#FECEC6",
+        "solid": "#C0352B"
+      },
+      "info": {
+        "fg": "#0B5C9A",
+        "bg": "#F1F8FF",
+        "border": "#BFDFFE",
+        "solid": "#1F6FB2"
+      }
+    }
+  },
+  "dark": {
+    "surface": {
+      "canvas": "#10142A",
+      "subtle": "#151A31",
+      "raised": "#1C223B",
+      "sunken": "#0B0E1E",
+      "inverse": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#F3F2EF",
+      "secondary": "#B9BBC8",
+      "disabled": "#6E7186",
+      "inverse": "#1A1F33",
+      "link": "#98C6F4"
+    },
+    "border": {
+      "default": "#2C3350",
+      "strong": "#3E4666",
+      "focus": "#98C6F4"
+    },
+    "action": {
+      "primary": "#98C6F4",
+      "primaryHover": "#C1DEFC",
+      "primaryText": "#10142A",
+      "secondary": "#1F2846",
+      "secondaryText": "#E5E9F5",
+      "accent": "#F06292",
+      "accentHover": "#FEA2BA",
+      "accentText": "#10142A"
+    },
+    "status": {
+      "success": {
+        "fg": "#94D2AB",
+        "bg": "#002612",
+        "border": "#01522E",
+        "solid": "#68B989"
+      },
+      "warning": {
+        "fg": "#F3B081",
+        "bg": "#321500",
+        "border": "#683400",
+        "solid": "#E08E4F"
+      },
+      "error": {
+        "fg": "#FDA79B",
+        "bg": "#410001",
+        "border": "#830204",
+        "solid": "#FA7768"
+      },
+      "info": {
+        "fg": "#91C6FB",
+        "bg": "#011F3A",
+        "border": "#054677",
+        "solid": "#66AAEC"
+      }
+    }
+  },
+  "radius": {
+    "control": "8px",
+    "card": "12px",
+    "dialog": "16px"
+  },
+  "elevation": {
+    "1": "0 1px 2px rgba(16,20,42,.06), 0 1px 3px rgba(16,20,42,.08)",
+    "2": "0 4px 12px rgba(16,20,42,.08)",
+    "3": "0 12px 32px rgba(16,20,42,.12)"
+  },
+  "control": {
+    "heightSm": "32px",
+    "heightMd": "40px",
+    "heightLg": "48px",
+    "touchTarget": "44px"
+  }
+}
