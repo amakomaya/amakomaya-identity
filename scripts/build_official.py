@@ -225,14 +225,21 @@ def arc_text(s: str, font: str, size_: float, color: str, cx: float, cy: float, 
     return f'<path fill="{color}" d="{pen.getCommands()}"/>'
 
 
-def seal(color: str) -> tuple[float, float, str]:
-    """Round company seal (छाप): Nepali name above, English name below, mark in the centre."""
+def seal(color: str, lang: str = "np") -> tuple[float, float, str]:
+    """Round company seal (छाप), mark in the centre.
+
+    np: Nepali name above, English name below.  en: English name above, address below.
+    """
     S, c = 200.0, 100.0
     body = (f'<circle cx="{f(c)}" cy="{f(c)}" r="96" fill="none" stroke="{color}" stroke-width="4"/>'
             f'<circle cx="{f(c)}" cy="{f(c)}" r="89" fill="none" stroke="{color}" stroke-width="1.2"/>'
             f'<circle cx="{f(c)}" cy="{f(c)}" r="58" fill="none" stroke="{color}" stroke-width="1.2"/>')
-    body += arc_text(COMPANY["name_np"], DEVA, 19.5, color, c, c, 66)
-    body += arc_text(COMPANY["name_en"].upper(), LATIN_BOLD, 12.5, color, c, c, 80, bottom=True)
+    if lang == "en":
+        body += arc_text(COMPANY["name_en"].upper(), LATIN_BOLD, 13, color, c, c, 68)
+        body += arc_text(COMPANY["address_en"].upper(), LATIN_BOLD, 12.5, color, c, c, 80, bottom=True)
+    else:
+        body += arc_text(COMPANY["name_np"], DEVA, 19.5, color, c, c, 66)
+        body += arc_text(COMPANY["name_en"].upper(), LATIN_BOLD, 12.5, color, c, c, 80, bottom=True)
     for side in (-1, 1):   # separators between the two arcs
         body += f'<circle cx="{f(c + side * 73.5)}" cy="{f(c + 6)}" r="2.6" fill="{color}"/>'
     sw, sh = size(SYMBOL_BOX)
@@ -242,13 +249,14 @@ def seal(color: str) -> tuple[float, float, str]:
 
 
 def build_seal() -> int:
-    for cname in ("navy", "black"):
-        w, h, body = seal(COLORS[cname]["mark"])
-        svg = OUT / "seal" / f"amakomaya-official-seal-{cname}.svg"
-        write(svg, svg_doc(w, h, body, f"आमाको माया company seal — {cname}"))
-        render(svg, svg.with_suffix(".pdf"), fmt="pdf")
-        render(svg, svg.with_suffix(".png"), width=1200)
-    return 2
+    for lang in ("np", "en"):
+        for cname in ("navy", "black"):
+            w, h, body = seal(COLORS[cname]["mark"], lang)
+            svg = OUT / "seal" / f"amakomaya-official-seal{_sfx(lang)}-{cname}.svg"
+            write(svg, svg_doc(w, h, body, f"आमाको माया company seal ({lang}) — {cname}"))
+            render(svg, svg.with_suffix(".pdf"), fmt="pdf")
+            render(svg, svg.with_suffix(".png"), width=1200)
+    return 4
 
 
 # ── stationery ────────────────────────────────────────────────────────────────

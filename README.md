@@ -8,6 +8,19 @@ Amakomaya (**आमाको माया**, "mother's love") is a Nepal-based d
 
 > **Status: proposed identity v1.0.** It evolves Amakomaya's existing navy-and-rose mark and is pending formal adoption.
 
+## Two identities
+
+This repository holds two separate identities. Never mix them.
+
+| | **Aamako Maya Apps Pvt. Ltd.** (the company) | **Amakomaya Project** |
+| --- | --- | --- |
+| Use for | Official company purposes: letters, seal, stamp, stationery, the company's social accounts | The project, its products, programmes and publications |
+| Logo | The official mark: mother, child and heart, lettered आमाको माया / एप्स प्रा. लि. | "Two Peaks" with the `amakomaya` wordmark |
+| Files | [`official/`](official) | [`logos/`](logos), [`guidelines/`](guidelines), [`templates/`](templates), [`web/`](web) |
+| Social media | [`official/social/`](official/social) | [`logos/social/`](logos/social) |
+
+Everything below this section describes the **Amakomaya Project** identity. The company's files and rules are in [`official/README.md`](official/README.md).
+
 ## Quick links
 
 | I need… | Go to |
@@ -17,6 +30,7 @@ Amakomaya (**आमाको माया**, "mother's love") is a Nepal-based d
 | Fonts | [`fonts/`](fonts) (SIL OFL) · [guidelines/04-typography.md](guidelines/04-typography.md) |
 | A template (report, poster, social post, certificate…) | [`templates/`](templates) · [guidelines/09-applications.md](guidelines/09-applications.md) |
 | CSS variables or JSON tokens | [`tokens/`](tokens) · [guidelines/10-design-tokens.md](guidelines/10-design-tokens.md) |
+| Old / retired logos | [`heritage/`](heritage) (record only, do not use) |
 | The full brand book | [`guidelines/`](guidelines) or the website in [`web/`](web) |
 
 ## Logo
@@ -41,11 +55,13 @@ amakomaya-identity/
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── guidelines/              the written brand book (10 chapters)
+├── official/                the company (Aamako Maya Apps Pvt. Ltd.): official logo, seal, stamp, stationery, social
+├── heritage/                retired logos with their timeline, kept as a record (never for new work)
 ├── logos/                   generated — do not edit by hand
 │   ├── primary/ secondary/ vertical/ vertical-bilingual/ symbol/   SVG + png/
 │   ├── favicon/             favicon.svg/.ico, touch & PWA icons, site.webmanifest
 │   ├── app-icon/            iOS / Android / PWA icons + Android adaptive layers
-│   ├── social/              circle-safe profile images
+│   ├── social/              profile pictures and cover images per platform
 │   └── guides/              construction, clear-space, minimum-size diagrams
 ├── graphics/
 │   ├── patterns/            Himal weave, Dhaka grid, community network (+ tiles)

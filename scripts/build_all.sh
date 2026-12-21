@@ -8,7 +8,7 @@ command -v rsvg-convert >/dev/null || { echo "rsvg-convert missing: brew install
 command -v magick >/dev/null || { echo "ImageMagick missing: brew install imagemagick"; exit 1; }
 export FONTCONFIG_FILE="$PWD/fonts.conf"   # makes /fonts available to PNG previews
 
-for step in build_tokens build_logos build_official build_stamp build_graphics build_icons build_illustrations build_templates validate; do
+for step in build_tokens build_logos build_official build_stamp build_social build_graphics build_icons build_illustrations build_templates validate; do
   echo "▸ $step"
   "$PY" "$step.py"
 done

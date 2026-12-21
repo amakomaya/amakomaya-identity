@@ -2,14 +2,16 @@
 """Build rubber-stamp versions of the official logo and seal (official/).
 
 Sources are the restored black vector masters from build_official.py, rendered
-to raster. White is removed by turning darkness into opacity (anti-aliased edges
-stay smooth), the result is re-inked in a single brand colour and given a worn,
-uneven stamp texture.
+to raster at high resolution. White is removed by turning darkness into opacity
+(anti-aliased edges stay smooth) and the result is re-inked as one solid brand
+colour, with no texture, so every shape stays clear and filled.
 
 Outputs (transparent PNGs):
   official/stamp/amakomaya-stamp-<ink>.png           logo only
   official/stamp/amakomaya-stamp-<ink>-framed.png    logo inside a double-rule frame
   official/stamp/amakomaya-seal-stamp-<ink>.png      round company seal
+  ...and the same three with "-en" (English wordmark / English seal), e.g.
+  official/stamp/amakomaya-stamp-en-<ink>-framed.png
 
 Requires Pillow, numpy and rsvg-convert. Run after build_official.py.
 Run: python3 scripts/build_stamp.py
@@ -22,18 +24,19 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 OFFICIAL = ROOT / "official"
 SOURCES = {  # name: (vector master, render width in px)
-    "logo": (OFFICIAL / "logo" / "svg" / "amakomaya-official-primary-black.svg", 1600),
-    "seal": (OFFICIAL / "seal" / "amakomaya-official-seal-black.svg", 1200),
+    "logo": (OFFICIAL / "logo" / "svg" / "amakomaya-official-primary-black.svg", 3200),
+    "seal": (OFFICIAL / "seal" / "amakomaya-official-seal-black.svg", 2400),
+    "logo-en": (OFFICIAL / "logo" / "svg" / "amakomaya-official-primary-en-black.svg", 3200),
+    "seal-en": (OFFICIAL / "seal" / "amakomaya-official-seal-en-black.svg", 2400),
 }
 OUT = OFFICIAL / "stamp"
 
-SCALE = 4          # texture scale: sizes below are in quarter-pixels of the 358 px original
-SEED = 7           # fixed so every build produces identical files
+SCALE = 8          # frame sizes below are in eighth-pixels of the 400 px original
 
 _colors = json.loads((ROOT / "tokens" / "tokens.json").read_text())["color"]
 
@@ -59,23 +62,6 @@ def ink_mask(svg: Path, width: int) -> np.ndarray:
     dark = 1.0 - np.asarray(flat.convert("L"), dtype=np.float32) / 255.0
     # levels: ignore paper tone below 12 %, treat anything above 70 % as full ink
     return np.clip((dark - 0.12) / (0.70 - 0.12), 0.0, 1.0)
-
-
-def noise(shape: tuple[int, int], blur: float, rng: np.random.Generator) -> np.ndarray:
-    """Smooth random field normalised to 0..1."""
-    raw = Image.fromarray((rng.random(shape) * 255).astype(np.uint8))
-    field = np.asarray(raw.filter(ImageFilter.GaussianBlur(blur)), dtype=np.float32)
-    lo, hi = field.min(), field.max()
-    return (field - lo) / (hi - lo + 1e-6)
-
-
-def stamp_texture(shape: tuple[int, int], rng: np.random.Generator) -> np.ndarray:
-    """Multiplier 0..1: fine speckle knock-outs plus broad patches of lighter ink."""
-    speckle = noise(shape, 1.2, rng)
-    holes = np.clip((speckle - 0.30) / 0.12, 0.0, 1.0)      # small pits where no ink landed
-    patches = noise(shape, 18 * SCALE, rng)
-    pressure = 0.62 + 0.38 * np.clip((patches - 0.2) / 0.5, 0.0, 1.0)  # uneven pressure
-    return holes * pressure
 
 
 def trim(mask: np.ndarray) -> np.ndarray:
@@ -114,18 +100,16 @@ def colourise(mask: np.ndarray, hex_colour: str) -> Image.Image:
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    base = ink_mask(*SOURCES["logo"])
-    masks = {
-        "amakomaya-stamp-{ink}": base,
-        "amakomaya-stamp-{ink}-framed": frame(base),
-        "amakomaya-seal-stamp-{ink}": ink_mask(*SOURCES["seal"]),
-    }
+    masks = {}
+    for sfx in ("", "-en"):
+        base = ink_mask(*SOURCES["logo" + sfx])
+        masks[f"amakomaya-stamp{sfx}-{{ink}}"] = base
+        masks[f"amakomaya-stamp{sfx}-{{ink}}-framed"] = frame(base)
+        masks[f"amakomaya-seal-stamp{sfx}-{{ink}}"] = ink_mask(*SOURCES["seal" + sfx])
     count = 0
     for pattern, mask in masks.items():
-        texture = stamp_texture(mask.shape, np.random.default_rng(SEED))
-        worn = mask * texture
         for name, colour in INKS.items():
-            colourise(worn, colour).save(OUT / f"{pattern.format(ink=name)}.png", optimize=True)
+            colourise(mask, colour).save(OUT / f"{pattern.format(ink=name)}.png", optimize=True)
             count += 1
     print(f"stamp: {count} files -> {OUT.relative_to(ROOT)}")
 

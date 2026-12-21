@@ -2,6 +2,8 @@
 
 > Status: proposed v1.0.
 
+This is the logo of the **Amakomaya Project**. The company, Aamako Maya Apps Pvt. Ltd., has its own official logo for official purposes in [`official/`](../official).
+
 ## The symbol — "Two Peaks"
 
 ![Symbol construction](../logos/guides/symbol-construction.svg)
@@ -26,7 +28,7 @@ Construction: 64-unit grid, 7-unit stroke, round caps and joins, leg slope 0.433
 | **Symbol** (icon only) | App icon, favicon, avatars, small spaces where the name is already visible | [`logos/symbol`](../logos/symbol) |
 | Favicon package | Websites | [`logos/favicon`](../logos/favicon) |
 | App icons | iOS, Android adaptive, PWA | [`logos/app-icon`](../logos/app-icon) |
-| Social profile | Facebook, LinkedIn, YouTube, Instagram avatars | [`logos/social`](../logos/social) |
+| Social media | Profile pictures and cover images for Facebook, Instagram, Threads, LinkedIn, X, YouTube, TikTok, WhatsApp, Telegram, Pinterest and Google Business Profile, in `light` and `dark`; covers also `-bilingual` | [`logos/social`](../logos/social) |
 
 Every lockup exists in five color versions:
 
@@ -77,7 +79,7 @@ Below these sizes use the symbol alone.
 7. Don't spell it **Aamakomaya**, Ama Ko Maya or AmakoMaya.
 8. Don't place the full-color logo on navy, rose or busy photos.
 9. Don't add taglines, crosses, hearts or other shapes to the lockup.
-10. Don't use the legacy red logo for new material.
+10. Don't use a heritage (retired) logo for new material. See [Heritage logos](#heritage-logos).
 
 The website's Logo usage page demonstrates each of these with the real files.
 
@@ -94,3 +96,7 @@ The website's Logo usage page demonstrates each of these with the real files.
 - In Nepali: **आमाको माया**.
 - Legal entity, only in legal lines: _Aamako Maya Apps Pvt. Ltd._
 - Never: Aamakomaya, AmaKoMaya, AMAKOMAYA (in running text).
+
+## Heritage logos
+
+Logos used in Amakomaya's past (the red cross-and-heart, the mother illustration seal, the red pregnancy circle and others) are retired and kept in [`heritage/`](../heritage) with a timeline. Never use them for new work. Show them only on history pages, in anniversary content or in legal records, captioned with their years.
